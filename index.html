@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A practical guide to scaling and securing React frontends and backend applications."
+    />
+    <title>Scaling &amp; Security — Project Scale</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#" aria-label="Project Scale home">
+        <span class="brand-mark" aria-hidden="true">S</span>
+        <span>Project Scale</span>
+      </a>
+      <span class="header-note">ENGINEERING FIELD GUIDE</span>
+    </header>
+
+    <main class="layout">
+      <section class="intro">
+        <p class="eyebrow">FRONTEND + BACKEND</p>
+        <h1>Build for scale.<br /><span>Design for security.</span></h1>
+        <p class="intro-copy">
+          A practical guide to growing and protecting a trading application,
+          from React architecture to backend infrastructure.
+        </p>
+        <div class="intro-meta">
+          <span><i class="status-dot"></i> 4 focused chapters</span>
+          <span>Architecture · Performance · Security</span>
+        </div>
+      </section>
+
+      <section class="guide" aria-label="Scaling and security guide">
+        <div class="guide-top">
+          <div>
+            <p class="eyebrow">THE GUIDE</p>
+            <h2>Explore the topics</h2>
+          </div>
+          <span class="guide-count">01 — 04</span>
+        </div>
+
+        <div class="tabs" role="tablist" aria-label="Guide chapters">
+          <button
+            class="tab is-active"
+            id="frontend-scale-tab"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="frontend-scale"
+            tabindex="0"
+          >
+            <span class="tab-index">01</span> Frontend scaling
+          </button>
+          <button
+            class="tab"
+            id="frontend-security-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="frontend-security"
+            tabindex="-1"
+          >
+            <span class="tab-index">02</span> Frontend security
+          </button>
+          <button
+            class="tab"
+            id="backend-scale-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="backend-scale"
+            tabindex="-1"
+          >
+            <span class="tab-index">03</span> Backend scaling
+          </button>
+          <button
+            class="tab"
+            id="backend-security-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="backend-security"
+            tabindex="-1"
+          >
+            <span class="tab-index">04</span> Backend security
+          </button>
+        </div>
+
+        <article
+          class="chapter"
+          id="frontend-scale"
+          role="tabpanel"
+          aria-labelledby="frontend-scale-tab"
+          tabindex="0"
+        >
+          <div class="chapter-heading">
+            <span class="chapter-kicker">01 / FRONTEND</span>
+            <h2>How to scale a React application</h2>
+            <p>
+              Socho ek trading app hai jahan hazaaron users ek saath login
+              karke stocks, positions, watchlists aur live market data dekhte
+              hain. Is scale par architecture, rendering aur data flow sab
+              matter karte hain.
+            </p>
+          </div>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">A</span>
+              <div><h3>Frontend architecture</h3><p>Organize code around product features.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Concept</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td>Feature-based architecture</td><td>Code ko feature modules mein divide karna</td></tr>
+                  <tr><td>Reusable components</td><td>Shared UI patterns ko reuse karna</td></tr>
+                  <tr><td>Lazy loading</td><td>Required pages ko demand par load karna</td></tr>
+                  <tr><td>Code splitting</td><td>Initial bundle size reduce karna</td></tr>
+                  <tr><td>Micro frontends</td><td>Large application ko independent apps mein divide karna</td></tr>
+                  <tr><td>TypeScript</td><td>Types se code safety improve karna</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · FEATURE-BASED STRUCTURE</div>
+              <pre><code>src/
+├── components/
+│   ├── Button/
+│   ├── Modal/
+│   └── Table/
+├── features/
+│   ├── authentication/
+│   ├── dashboard/
+│   ├── positions/
+│   └── watchlist/
+├── services/
+├── hooks/
+├── store/
+├── routes/
+└── utils/</code></pre>
+            </div>
+            <p class="callout">
+              <strong>Why it helps</strong>
+              Watchlist mein change karte waqt poore application ko touch
+              karne ki zaroorat nahi hoti.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">B</span>
+              <div><h3>Performance optimization</h3><p>Load less, render less, and avoid repeated work.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Technique</th><th>What to use</th><th>Why</th></tr></thead>
+                <tbody>
+                  <tr><td>Lazy loading</td><td><code>React.lazy()</code></td><td>Components on demand load</td></tr>
+                  <tr><td>Code splitting</td><td>Dynamic imports</td><td>Initial bundle reduce</td></tr>
+                  <tr><td>Memoization</td><td><code>React.memo()</code></td><td>Unnecessary re-renders prevent</td></tr>
+                  <tr><td>Function memoization</td><td><code>useCallback()</code></td><td>Function reference stable rakhe</td></tr>
+                  <tr><td>Value memoization</td><td><code>useMemo()</code></td><td>Expensive calculation cache kare</td></tr>
+                  <tr><td>Virtualization</td><td><code>react-window</code></td><td>Large lists efficiently render kare</td></tr>
+                  <tr><td>Debouncing</td><td>Custom hook / lodash</td><td>Repeated API calls reduce kare</td></tr>
+                  <tr><td>Throttling</td><td>Custom function</td><td>Frequent events control kare</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · LAZY-LOADED DASHBOARD</div>
+              <pre><code>import { lazy, Suspense } from "react";
+
+const Dashboard = lazy(() =&gt; import("./Dashboard"));
+
+function App() {
+  return (
+    &lt;Suspense fallback={&lt;p&gt;Loading...&lt;/p&gt;}&gt;
+      &lt;Dashboard /&gt;
+    &lt;/Suspense&gt;
+  );
+}</code></pre>
+            </div>
+            <p class="body-copy">
+              Dashboard component tab load hota hai jab uski requirement
+              hoti hai. Agar 50,000 stocks dikhane hain, toh saare DOM
+              elements ek saath render na karo—<code>react-window</code> ya
+              <code>@tanstack/react-virtual</code> use karke visible rows
+              render karo.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">C</span>
+              <div><h3>State management</h3><p>Har state ko global store mein rakhna zaroori nahi.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Technology</th><th>Use case</th></tr></thead>
+                <tbody>
+                  <tr><td>Redux Toolkit</td><td>Global application state</td></tr>
+                  <tr><td>Zustand</td><td>Lightweight global state</td></tr>
+                  <tr><td>React Context</td><td>Small shared state</td></tr>
+                  <tr><td>TanStack Query</td><td>Server state and API caching</td></tr>
+                  <tr><td>RTK Query</td><td>API fetching and caching with Redux</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="clean-list">
+              <li>Login user information → Redux Toolkit</li>
+              <li>Watchlist data → Redux or TanStack Query</li>
+              <li>API response caching → TanStack Query</li>
+              <li>Modal open/close → local state</li>
+            </ul>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">D</span>
+              <div><h3>API &amp; data management</h3><p>Fetch only what is needed and keep data fresh.</p></div>
+            </div>
+            <ul class="check-list">
+              <li><strong>Axios / Fetch API</strong> — backend communication.</li>
+              <li><strong>TanStack Query</strong> — caching, refetching and server state.</li>
+              <li><strong>Pagination</strong> — data ko smaller chunks mein fetch karna.</li>
+              <li><strong>Infinite scrolling</strong> — large datasets ko gradually load karna.</li>
+              <li><strong>WebSockets</strong> — real-time, two-way data communication.</li>
+              <li><strong>Request cancellation</strong> — unnecessary API requests cancel karna.</li>
+            </ul>
+            <p class="callout">
+              <strong>Live market data</strong>
+              Stock prices ke liye baar-baar REST polling ke bajay WebSocket
+              use karo.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">E</span>
+              <div><h3>Infrastructure &amp; deployment</h3><p>Scaling UI code also means scaling delivery and operations.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Technology</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td>NGINX</td><td>Reverse proxy and static file serving</td></tr>
+                  <tr><td>CDN (CloudFront / Cloudflare)</td><td>Static assets globally deliver karna</td></tr>
+                  <tr><td>AWS S3</td><td>Build files store karna</td></tr>
+                  <tr><td>Docker</td><td>Consistent deployment environment</td></tr>
+                  <tr><td>Kubernetes</td><td>Container orchestration, when needed</td></tr>
+                  <tr><td>CI/CD (GitHub Actions / Jenkins)</td><td>Automated build and deployment</td></tr>
+                  <tr><td>Vite</td><td>Fast development and production builds</td></tr>
+                  <tr><td>Sentry</td><td>Frontend error monitoring</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="callout">
+              <strong>Big picture</strong>
+              Frontend scaling sirf React components optimize karna nahi hai:
+              architecture, network, caching, deployment aur monitoring bhi
+              iska part hain.
+            </p>
+          </section>
+        </article>
+
+        <article
+          class="chapter"
+          id="frontend-security"
+          role="tabpanel"
+          aria-labelledby="frontend-security-tab"
+          tabindex="0"
+          hidden
+        >
+          <div class="chapter-heading">
+            <span class="chapter-kicker">02 / FRONTEND</span>
+            <h2>How to manage React security</h2>
+            <p>
+              Login, profile, payments, trading aur sensitive user data
+              handle karne wale app mein multiple security layers zaroori hain.
+            </p>
+          </div>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">A</span>
+              <div><h3>Authentication &amp; authorization</h3><p>Identify the user, then verify what they can do.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Concept</th><th>Technology / approach</th></tr></thead>
+                <tbody>
+                  <tr><td>Authentication</td><td>JWT / OAuth 2.0 / OpenID Connect</td></tr>
+                  <tr><td>Session management</td><td>Secure HTTP-only cookies</td></tr>
+                  <tr><td>Authorization</td><td>Role-Based Access Control (RBAC)</td></tr>
+                  <tr><td>Protected routes</td><td>React Router</td></tr>
+                  <tr><td>Token management</td><td>Secure cookie-based session</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · PROTECTED ROUTE</div>
+              <pre><code>function ProtectedRoute({ children }) {
+  const isAuthenticated = useAuth();
+
+  if (!isAuthenticated) {
+    return &lt;Navigate to="/login" /&gt;;
+  }
+
+  return children;
+}</code></pre>
+            </div>
+            <p class="callout warning">
+              <strong>Important</strong>
+              Protected routes frontend navigation control karte hain. Actual
+              authorization backend par validate honi chahiye.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">B</span>
+              <div><h3>XSS protection</h3><p>Render untrusted content safely.</p></div>
+            </div>
+            <p class="body-copy">
+              Cross-Site Scripting (XSS) mein attacker malicious JavaScript
+              inject karne ki koshish karta hai. React normal JSX text
+              rendering mein HTML escape karta hai.
+            </p>
+            <ul class="check-list">
+              <li>User input properly validate karo.</li>
+              <li><code>dangerouslySetInnerHTML</code> avoid karo.</li>
+              <li>HTML render karna zaroori ho toh DOMPurify se sanitize karo.</li>
+              <li>Content Security Policy (CSP) implement karo.</li>
+              <li>Untrusted scripts execute mat hone do.</li>
+            </ul>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · SANITIZE HTML BEFORE RENDERING</div>
+              <pre><code>import DOMPurify from "dompurify";
+
+function Profile({ content }) {
+  const safeHTML = DOMPurify.sanitize(content);
+
+  return (
+    &lt;div
+      dangerouslySetInnerHTML={{
+        __html: safeHTML
+      }}
+    /&gt;
+  );
+}</code></pre>
+            </div>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">C</span>
+              <div><h3>CSRF protection</h3><p>Protect cookie-authenticated requests.</p></div>
+            </div>
+            <p class="body-copy">
+              Cross-Site Request Forgery (CSRF) mein attacker authenticated
+              user's browser se unwanted request trigger karne ki koshish
+              karta hai.
+            </p>
+            <ul class="check-list">
+              <li>CSRF token use karo.</li>
+              <li>SameSite cookies aur secure cookie configuration set karo.</li>
+              <li>Backend par Origin / Referer validate karo.</li>
+            </ul>
+            <p class="callout">
+              <strong>When it matters</strong>
+              CSRF protection especially important hai jab browser cookies ke
+              through credentials automatically send karta hai.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">D</span>
+              <div><h3>API security</h3><p>Keep secrets and trust boundaries on the server.</p></div>
+            </div>
+            <ul class="check-list">
+              <li>HTTPS use karo; input validate karo.</li>
+              <li>API errors safely handle karo.</li>
+              <li>Sensitive information logs mein mat rakho.</li>
+              <li>API keys ya secrets frontend code mein mat rakho.</li>
+              <li>Authorization backend par enforce karo.</li>
+              <li>Rate limiting backend / API gateway par implement karo.</li>
+            </ul>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · COOKIE-BASED API REQUEST</div>
+              <pre><code>const response = await fetch(
+  "https://api.example.com/profile",
+  {
+    method: "GET",
+    credentials: "include"
+  }
+);</code></pre>
+            </div>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">E</span>
+              <div><h3>Other security essentials</h3><p>Coordinate browser policies with backend configuration.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Concept</th><th>Protection</th></tr></thead>
+                <tbody>
+                  <tr><td>CSP</td><td>Unauthorized scripts control karna</td></tr>
+                  <tr><td>CORS</td><td>Cross-origin access policy (backend configuration)</td></tr>
+                  <tr><td>HTTPS</td><td>Data in transit encrypt karna</td></tr>
+                  <tr><td>Clickjacking</td><td><code>X-Frame-Options</code> / <code>frame-ancestors</code></td></tr>
+                  <tr><td>Input validation</td><td>Invalid data prevent karna</td></tr>
+                  <tr><td>Dependency security</td><td><code>npm audit</code>, Dependabot</td></tr>
+                  <tr><td>Secrets management</td><td>Backend / secret manager</td></tr>
+                  <tr><td>SRI</td><td>External scripts integrity verify karna</td></tr>
+                  <tr><td>Sensitive data</td><td>Sensitive tokens ko localStorage mein avoid karna</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </article>
+
+        <article
+          class="chapter"
+          id="backend-scale"
+          role="tabpanel"
+          aria-labelledby="backend-scale-tab"
+          tabindex="0"
+          hidden
+        >
+          <div class="chapter-heading">
+            <span class="chapter-kicker">03 / BACKEND</span>
+            <h2>How to scale a backend application</h2>
+            <p>
+              Imagine a trading app with 10 lakh registered users, 50,000
+              active users, live market data and millions of database records.
+              Backend design must handle traffic, stay responsive and recover
+              from failures.
+            </p>
+          </div>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">A</span>
+              <div><h3>Vertical vs horizontal scaling</h3><p>Two ways to add capacity as usage grows.</p></div>
+            </div>
+            <div class="comparison-grid">
+              <div class="comparison-card">
+                <span class="small-label">SCALE UP</span>
+                <h4>Vertical</h4>
+                <p>Existing server ki CPU, RAM aur storage increase karna.</p>
+                <code>8 GB RAM → 32 GB RAM</code>
+              </div>
+              <div class="comparison-card">
+                <span class="small-label">SCALE OUT</span>
+                <h4>Horizontal</h4>
+                <p>Multiple application servers add karke traffic distribute karna.</p>
+                <code>1 server → 5 servers</code>
+              </div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Vertical</th><th>Horizontal</th></tr></thead>
+                <tbody>
+                  <tr><td>Server resources increase</td><td>More servers add</td></tr>
+                  <tr><td>Simple implementation</td><td>More complex</td></tr>
+                  <tr><td>Hardware limit hoti hai</td><td>Better scale-out capability</td></tr>
+                  <tr><td>Single-server dependency</td><td>High availability possible</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="callout">
+              <strong>Interview point</strong>
+              Production apps mein horizontal scaling common hai, especially
+              jab traffic continuously grow kar raha ho.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">B</span>
+              <div><h3>Load balancing</h3><p>Distribute requests across healthy backend instances.</p></div>
+            </div>
+            <p class="body-copy">
+              Agar chaar backend instances hain aur saari requests ek server
+              par jaati hain, toh woh overload ho sakta hai. Load balancer
+              requests ko multiple servers mein distribute karta hai.
+            </p>
+            <div class="tag-list">
+              <span>AWS Application Load Balancer</span><span>NGINX</span>
+              <span>HAProxy</span><span>Kubernetes Ingress</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Common algorithm</th><th>How it distributes</th></tr></thead>
+                <tbody>
+                  <tr><td>Round Robin</td><td>Servers ko sequence mein requests deta hai</td></tr>
+                  <tr><td>Weighted Round Robin</td><td>Server capacity ke hisaab se weight deta hai</td></tr>
+                  <tr><td>Least Connections</td><td>Sabse kam active connections wale server ko choose karta hai</td></tr>
+                  <tr><td>IP Hash</td><td>Client IP ke basis par server choose karta hai</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">C</span>
+              <div><h3>Database scaling</h3><p>Optimize queries and distribute database workload.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Concept</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td>Indexing</td><td>Query execution fast karna</td></tr>
+                  <tr><td>Query optimization</td><td>Unnecessary database operations reduce karna</td></tr>
+                  <tr><td>Connection pooling</td><td>Database connections reuse karna</td></tr>
+                  <tr><td>Replication</td><td>Read workload distribute karna</td></tr>
+                  <tr><td>Sharding</td><td>Data ko multiple databases / partitions mein divide karna</td></tr>
+                  <tr><td>Partitioning</td><td>Large tables ko smaller parts mein divide karna</td></tr>
+                  <tr><td>Read replicas</td><td>Read traffic distribute karna</td></tr>
+                  <tr><td>Database caching</td><td>Repeated query ka response fast karna</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · INDEX FREQUENTLY SEARCHED EMAILS</div>
+              <pre><code>CREATE INDEX idx_users_email
+ON users(email);</code></pre>
+            </div>
+            <p class="body-copy">
+              Email se user frequently search hota hai toh index query
+              performance improve kar sakta hai.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">D</span>
+              <div><h3>Caching</h3><p>Keep frequently accessed data close to the application.</p></div>
+            </div>
+            <p class="body-copy">
+              Har profile request par PostgreSQL ko hit karna unnecessary
+              load create kar sakta hai. Redis se frequently accessed data
+              cache kiya ja sakta hai.
+            </p>
+            <div class="tag-list">
+              <span>Redis</span><span>Memcached</span><span>In-memory cache</span>
+              <span>CDN cache for cacheable API responses</span>
+            </div>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · CACHE-ASIDE WITH REDIS</div>
+              <pre><code>import redis
+import json
+
+r = redis.Redis(
+    host="localhost",
+    port=6379,
+    decode_responses=True
+)
+
+def get_user(user_id):
+    cached = r.get(f"user:{user_id}")
+
+    if cached:
+        return json.loads(cached)
+
+    user = fetch_user_from_db(user_id)
+    r.setex(f"user:{user_id}", 300, json.dumps(user))
+    return user</code></pre>
+            </div>
+            <p class="body-copy">
+              Is approach ko <strong>Cache-Aside Pattern</strong> kehte hain.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">E</span>
+              <div><h3>Async processing &amp; message queues</h3><p>Move secondary work out of the request-response path.</p></div>
+            </div>
+            <p class="body-copy">
+              Order ke baad notification, transaction history update aur
+              analytics event jaise tasks background mein process ho sakte
+              hain, taaki HTTP response slow na ho.
+            </p>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Technology</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td>Celery</td><td>Background task processing</td></tr>
+                  <tr><td>Redis</td><td>Celery broker / result backend</td></tr>
+                  <tr><td>RabbitMQ</td><td>Message broker</td></tr>
+                  <tr><td>Apache Kafka</td><td>High-throughput event streaming</td></tr>
+                  <tr><td>AWS SQS</td><td>Managed message queue</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · SEND A NOTIFICATION IN THE BACKGROUND</div>
+              <pre><code>from celery import shared_task
+
+@shared_task
+def send_order_notification(order_id):
+    print(f"Order {order_id} notification sent")
+
+def create_order(request):
+    order = save_order(request.data)
+    send_order_notification.delay(order.id)
+    return {"message": "Order placed successfully"}</code></pre>
+            </div>
+            <p class="callout warning">
+              <strong>Financial workflow</strong>
+              Order acceptance, persistence aur consistency critical
+              synchronous/business workflows hain. Order execution ko
+              background notification task ki tarah treat mat karo.
+              Notifications aur analytics jaise secondary tasks async ho
+              sakte hain.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">F</span>
+              <div><h3>Microservices architecture</h3><p>Split services when the system's size and needs justify it.</p></div>
+            </div>
+            <p class="body-copy">
+              Bahut large application mein single backend maintain karna
+              difficult ho sakta hai. Tab microservices consider karo.
+            </p>
+            <div class="architecture-diagram" aria-label="Backend system architecture">
+              <div class="diagram-node">Backend system</div>
+              <div class="diagram-line"></div>
+              <div class="diagram-node gateway">API gateway</div>
+              <div class="diagram-line"></div>
+              <div class="service-row">
+                <div class="diagram-node">Auth<br />service</div>
+                <div class="diagram-node">User<br />service</div>
+                <div class="diagram-node">Order<br />service</div>
+                <div class="diagram-node">Payment<br />service</div>
+              </div>
+              <div class="diagram-line"></div>
+              <div class="diagram-node notification">Notification service</div>
+            </div>
+            <div class="tag-list">
+              <span>FastAPI / Django</span><span>Node.js</span><span>Spring Boot</span>
+              <span>Docker</span><span>Kubernetes</span><span>API Gateway</span>
+            </div>
+            <ul class="clean-list">
+              <li>Independent deployment and scaling</li>
+              <li>Better separation of responsibilities</li>
+              <li>Different services can use different technologies</li>
+            </ul>
+            <p class="callout">
+              <strong>Start pragmatic</strong>
+              Microservices har app ke liye necessary nahi hain. Modular
+              monolith se start karna bhi valid architecture hai.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">G</span>
+              <div><h3>Other scaling concepts</h3><p>Patterns to keep services responsive and resilient.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Concept</th><th>Why use it?</th></tr></thead>
+                <tbody>
+                  <tr><td>Database connection pooling</td><td>Connections efficiently reuse</td></tr>
+                  <tr><td>Rate limiting</td><td>Excessive requests control</td></tr>
+                  <tr><td>API pagination</td><td>Large data efficiently return</td></tr>
+                  <tr><td>Compression</td><td>Response payload reduce</td></tr>
+                  <tr><td>WebSockets</td><td>Real-time communication</td></tr>
+                  <tr><td>Circuit breaker</td><td>Failing services ko repeatedly call hone se rokna</td></tr>
+                  <tr><td>Retry mechanism</td><td>Temporary failures handle karna</td></tr>
+                  <tr><td>Idempotency</td><td>Duplicate operations prevent karna</td></tr>
+                  <tr><td>Health checks</td><td>Service availability monitor karna</td></tr>
+                  <tr><td>Auto scaling</td><td>Traffic ke according instances adjust karna</td></tr>
+                  <tr><td>Observability</td><td>System behavior understand karna</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="check-list">
+              <li><strong>Circuit breaker</strong> — payment service down ho toh repeated requests temporarily stop karo.</li>
+              <li><strong>Idempotency</strong> — same payment request repeat hone par duplicate payment prevent karo.</li>
+              <li><strong>Exponential backoff</strong> — temporary failure par controlled retries.</li>
+              <li><strong>Bulkhead</strong> — ek service ki failure doosre independent workloads ko affect na kare.</li>
+            </ul>
+          </section>
+        </article>
+
+        <article
+          class="chapter"
+          id="backend-security"
+          role="tabpanel"
+          aria-labelledby="backend-security-tab"
+          tabindex="0"
+          hidden
+        >
+          <div class="chapter-heading">
+            <span class="chapter-kicker">04 / BACKEND</span>
+            <h2>How to manage backend security</h2>
+            <p>
+              Backend actual data, identity, authorization aur business logic
+              control karta hai. Ensure karo ki users sirf wahi data aur
+              actions access karein jo unke liye allowed hain.
+            </p>
+          </div>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">A</span>
+              <div><h3>Authentication</h3><p>Verify the identity before issuing access.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Technology</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td>JWT</td><td>Token-based authentication</td></tr>
+                  <tr><td>OAuth 2.0</td><td>Delegated authorization</td></tr>
+                  <tr><td>OpenID Connect</td><td>OAuth 2.0 par authentication layer</td></tr>
+                  <tr><td>Session authentication</td><td>Server-side session management</td></tr>
+                  <tr><td>MFA / 2FA</td><td>Additional verification</td></tr>
+                  <tr><td>bcrypt / Argon2</td><td>Password hashing</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · TOKEN SIGNING (LOAD SECRET SECURELY)</div>
+              <pre><code>from fastapi import FastAPI
+from jose import jwt
+
+app = FastAPI()
+SECRET_KEY = load_from_secret_manager()
+
+def create_token(user_id):
+    payload = {"sub": str(user_id)}
+    return jwt.encode(payload, SECRET_KEY, algorithm="HS256")</code></pre>
+            </div>
+            <ul class="check-list">
+              <li>Strong secret use karo; secret code mein hardcode mat karo.</li>
+              <li>Token expiration configure karo.</li>
+              <li>Signature, issuer, audience aur algorithm validate karo.</li>
+              <li>Refresh token rotation aur revocation strategy rakho.</li>
+            </ul>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">B</span>
+              <div><h3>Authorization (RBAC)</h3><p>Authentication tells who; authorization tells what they can do.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Role</th><th>Example permission</th></tr></thead>
+                <tbody>
+                  <tr><td>Admin</td><td>Manage all users</td></tr>
+                  <tr><td>Manager</td><td>Manage team</td></tr>
+                  <tr><td>User</td><td>Access own profile</td></tr>
+                  <tr><td>Guest</td><td>Public resources only</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · CHECK A ROLE</div>
+              <pre><code>def check_permission(user, required_role):
+    if user.role != required_role:
+        raise PermissionError("Access denied")
+    return True</code></pre>
+            </div>
+            <p class="callout warning">
+              <strong>Check the resource too</strong>
+              Endpoint aur resource level par permission enforce karo.
+              <code>/users/101</code> access karne se pehle backend ko verify
+              karna hai ki current user user 101 ka data dekh sakta hai.
+              Broken Object Level Authorization (BOLA) isi tarah ki missing
+              resource-level authorization ko kehte hain.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">C</span>
+              <div><h3>SQL injection protection</h3><p>Use parameterized queries instead of building SQL from user input.</p></div>
+            </div>
+            <div class="code-card">
+              <div class="code-label">AVOID · STRING-CONCATENATED SQL</div>
+              <pre><code>query = (
+    "SELECT * FROM users WHERE email = '"
+    + email + "'"
+)</code></pre>
+            </div>
+            <div class="code-card safe-code">
+              <div class="code-label">PREFER · PARAMETERIZED QUERY</div>
+              <pre><code>cursor.execute(
+    "SELECT * FROM users WHERE email = %s",
+    (email,)
+)</code></pre>
+            </div>
+            <ul class="check-list">
+              <li>Django ORM aur SQLAlchemy jaise ORMs use karo.</li>
+              <li>Parameterized queries aur input validation use karo.</li>
+              <li>Database permissions restrict karo.</li>
+              <li>Raw SQL carefully use karo.</li>
+            </ul>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">D</span>
+              <div><h3>Password security</h3><p>Store salted password hashes, never plaintext passwords.</p></div>
+            </div>
+            <div class="tag-list">
+              <span>Argon2</span><span>bcrypt</span><span>PBKDF2</span>
+            </div>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · HASH AND VERIFY</div>
+              <pre><code>from passlib.hash import bcrypt
+
+hashed_password = bcrypt.hash("MyPassword123")
+is_valid = bcrypt.verify("MyPassword123", hashed_password)</code></pre>
+            </div>
+            <p class="callout">
+              <strong>Hashing is not encryption</strong>
+              Passwords ke liye slow, salted password hashing use hoti hai.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">E</span>
+              <div><h3>API security</h3><p>Validate requests and limit the impact of abuse.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Security control</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td>Rate limiting</td><td>Excessive API requests prevent karna</td></tr>
+                  <tr><td>Input validation</td><td>Invalid input reject karna</td></tr>
+                  <tr><td>HTTPS</td><td>Data encrypt karna</td></tr>
+                  <tr><td>CORS</td><td>Allowed browser origins configure karna</td></tr>
+                  <tr><td>API authentication</td><td>Unauthorized access prevent karna</td></tr>
+                  <tr><td>Request size limit</td><td>Oversized payload limit karna</td></tr>
+                  <tr><td>IP restrictions</td><td>Restricted endpoints ka access control</td></tr>
+                  <tr><td>API versioning</td><td>Controlled API changes</td></tr>
+                  <tr><td>WAF</td><td>Malicious web traffic filter karna</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="code-card">
+              <div class="code-label">EXAMPLE · VALIDATE INPUT WITH PYDANTIC</div>
+              <pre><code>from pydantic import BaseModel, EmailStr, Field
+
+class UserCreate(BaseModel):
+    email: EmailStr
+    password: str = Field(min_length=12)
+    age: int = Field(ge=18)</code></pre>
+            </div>
+            <p class="body-copy">
+              Pydantic request payload ka structure aur constraints validate
+              karne mein help karta hai.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">F</span>
+              <div><h3>Other security essentials</h3><p>Protect infrastructure, data and dependencies as well as endpoints.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Concept</th><th>Purpose</th></tr></thead>
+                <tbody>
+                  <tr><td>CSRF protection</td><td>Cookie-based requests protect karna</td></tr>
+                  <tr><td>SSRF protection</td><td>Unauthorized server-side requests prevent karna</td></tr>
+                  <tr><td>XSS protection</td><td>Untrusted content safely handle karna</td></tr>
+                  <tr><td>CORS</td><td>Allowed browser origins configure karna</td></tr>
+                  <tr><td>CSP</td><td>Browser-side script / content policy</td></tr>
+                  <tr><td>Secrets management</td><td>Credentials securely store karna</td></tr>
+                  <tr><td>Encryption at rest</td><td>Stored sensitive data protect karna</td></tr>
+                  <tr><td>TLS</td><td>Data in transit protect karna</td></tr>
+                  <tr><td>Audit logging</td><td>Important activities record karna</td></tr>
+                  <tr><td>Dependency scanning</td><td>Vulnerable packages identify karna</td></tr>
+                  <tr><td>DDoS protection</td><td>Traffic-based attacks mitigate karna</td></tr>
+                  <tr><td>Secure headers</td><td>Browser security policies configure karna</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="body-copy">Backend security ke five core concepts:</p>
+            <ol class="number-list">
+              <li>Authentication vs authorization</li>
+              <li>SQL injection protection</li>
+              <li>Rate limiting</li>
+              <li>RBAC / BOLA</li>
+              <li>Secrets management</li>
+            </ol>
+          </section>
+
+          <section class="topic architecture-stack">
+            <div class="topic-title">
+              <span class="topic-number">+</span>
+              <div><h3>Example backend architecture stack</h3><p>Choose components to match the application's actual needs.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Layer</th><th>Technology options</th></tr></thead>
+                <tbody>
+                  <tr><td>Backend framework</td><td>Django / FastAPI</td></tr>
+                  <tr><td>API gateway</td><td>AWS API Gateway / Kong</td></tr>
+                  <tr><td>Load balancer</td><td>NGINX / AWS ALB</td></tr>
+                  <tr><td>Database</td><td>PostgreSQL</td></tr>
+                  <tr><td>Database optimization</td><td>Indexing / connection pooling</td></tr>
+                  <tr><td>Cache</td><td>Redis</td></tr>
+                  <tr><td>Message queue</td><td>RabbitMQ / Kafka</td></tr>
+                  <tr><td>Background tasks</td><td>Celery</td></tr>
+                  <tr><td>Authentication</td><td>JWT / OAuth 2.0 / OIDC</td></tr>
+                  <tr><td>Authorization</td><td>RBAC</td></tr>
+                  <tr><td>API security</td><td>Rate limiting / validation</td></tr>
+                  <tr><td>Containerization</td><td>Docker</td></tr>
+                  <tr><td>Orchestration</td><td>Kubernetes</td></tr>
+                  <tr><td>CI/CD</td><td>GitHub Actions / Jenkins</td></tr>
+                  <tr><td>Monitoring</td><td>Prometheus + Grafana</td></tr>
+                  <tr><td>Error tracking</td><td>Sentry</td></tr>
+                  <tr><td>Cloud</td><td>AWS / Azure</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </article>
+
+        <footer class="guide-footer">
+          <span>PROJECT SCALE</span>
+          <span>Architecture is a tool; choose what fits the problem.</span>
+        </footer>
+      </section>
+    </main>
+  </body>
+</html>
