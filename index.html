@@ -17,7 +17,7 @@
         <span class="brand-mark" aria-hidden="true">S</span>
         <span>Project Scale</span>
       </a>
-      <span class="header-note">ENGINEERING FIELD GUIDE</span>
+      <span class="header-note">FULL-STACK FIELD GUIDE</span>
     </header>
 
     <main class="layout">
@@ -25,22 +25,22 @@
         <p class="eyebrow">FRONTEND + BACKEND</p>
         <h1>Build for scale.<br /><span>Design for security.</span></h1>
         <p class="intro-copy">
-          A practical guide to growing and protecting a trading application,
-          from React architecture to backend infrastructure.
+          A practical guide to frontend and backend scaling, application
+          security, and the AWS services full-stack developers use most.
         </p>
         <div class="intro-meta">
-          <span><i class="status-dot"></i> 4 focused chapters</span>
-          <span>Architecture · Performance · Security</span>
+          <span><i class="status-dot"></i> 5 focused chapters</span>
+          <span>Architecture · Security · AWS</span>
         </div>
       </section>
 
-      <section class="guide" aria-label="Scaling and security guide">
+      <section class="guide" aria-label="Scaling, security and AWS guide">
         <div class="guide-top">
           <div>
             <p class="eyebrow">THE GUIDE</p>
             <h2>Explore the topics</h2>
           </div>
-          <span class="guide-count">01 — 04</span>
+          <span class="guide-count">01 — 05</span>
         </div>
 
         <div class="tabs" role="tablist" aria-label="Guide chapters">
@@ -87,6 +87,17 @@
             tabindex="-1"
           >
             <span class="tab-index">04</span> Backend security
+          </button>
+          <button
+            class="tab"
+            id="aws-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="aws"
+            tabindex="-1"
+          >
+            <span class="tab-index">05</span> AWS services
           </button>
         </div>
 
@@ -933,6 +944,167 @@ class UserCreate(BaseModel):
                 </tbody>
               </table>
             </div>
+          </section>
+        </article>
+
+        <article
+          class="chapter"
+          id="aws"
+          role="tabpanel"
+          aria-labelledby="aws-tab"
+          tabindex="0"
+          hidden
+        >
+          <div class="chapter-heading">
+            <span class="chapter-kicker">05 / CLOUD</span>
+            <h2>AWS services for full-stack developers</h2>
+            <p>
+              AWS mein hundreds of services hain. Full-stack developer ke liye
+              pehle un services ko samjho jo app deploy, secure, connect aur
+              monitor karne mein daily kaam aati hain.
+            </p>
+          </div>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">A</span>
+              <div><h3>Core services to know first</h3><p>Start here: identity, compute, storage, database and networking.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Service</th><th>What it does</th><th>Full-stack example</th></tr></thead>
+                <tbody>
+                  <tr><td>IAM</td><td>Users, roles and permissions manage karta hai.</td><td>App / server ko least-privilege AWS access dena.</td></tr>
+                  <tr><td>EC2</td><td>Cloud mein virtual servers.</td><td>Backend server ya self-managed application host karna.</td></tr>
+                  <tr><td>Lambda</td><td>Serverless code, events par run hota hai.</td><td>API endpoint, scheduled job, file processing.</td></tr>
+                  <tr><td>S3</td><td>Object/file storage.</td><td>Frontend build, user uploads, backups.</td></tr>
+                  <tr><td>RDS / Aurora</td><td>Managed relational database.</td><td>PostgreSQL / MySQL application data.</td></tr>
+                  <tr><td>DynamoDB</td><td>Managed NoSQL key-value/document database.</td><td>Access-pattern-driven, high-scale application data.</td></tr>
+                  <tr><td>VPC</td><td>Private cloud network boundaries.</td><td>App, database and public entry points ko network mein isolate karna.</td></tr>
+                  <tr><td>CloudWatch</td><td>Logs, metrics, dashboards and alarms.</td><td>Application logs dekhna aur errors / latency par alerts.</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">B</span>
+              <div><h3>Deploy a frontend and API</h3><p>Common building blocks for a web application.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Service</th><th>Role in the app</th></tr></thead>
+                <tbody>
+                  <tr><td>CloudFront</td><td>CDN; frontend assets users ke paas se deliver karta hai.</td></tr>
+                  <tr><td>Route 53</td><td>DNS; domain ko app ke endpoint tak route karta hai.</td></tr>
+                  <tr><td>ACM</td><td>TLS certificates issue / manage karta hai for supported AWS services.</td></tr>
+                  <tr><td>API Gateway</td><td>HTTP / REST / WebSocket APIs ke liye managed entry point.</td></tr>
+                  <tr><td>Application Load Balancer</td><td>HTTP traffic ko healthy backend instances / services mein distribute karta hai.</td></tr>
+                  <tr><td>ECS + Fargate</td><td>Containers run karta hai; Fargate mein servers manage nahi karne padte.</td></tr>
+                  <tr><td>ECR</td><td>Container images store aur version karta hai.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="architecture-diagram" aria-label="Typical AWS web application request flow">
+              <div class="service-row">
+                <div class="diagram-node">Route 53<br />DNS</div>
+                <div class="diagram-node">CloudFront<br />CDN</div>
+              </div>
+              <div class="diagram-line"></div>
+              <div class="service-row">
+                <div class="diagram-node">S3<br />Frontend assets</div>
+                <div class="diagram-node gateway">API Gateway<br />or ALB</div>
+              </div>
+              <div class="diagram-line"></div>
+              <div class="service-row">
+                <div class="diagram-node">Lambda</div>
+                <div class="diagram-node">ECS / Fargate</div>
+                <div class="diagram-node">RDS</div>
+              </div>
+            </div>
+            <p class="callout">
+              <strong>Typical flow</strong>
+              Browser → Route 53 → CloudFront → static frontend on S3;
+              API requests go through API Gateway or an ALB to Lambda or ECS,
+              then to a database in a private network.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">C</span>
+              <div><h3>Data, auth and background work</h3><p>Services commonly paired with APIs and business workflows.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Service</th><th>Use it for</th></tr></thead>
+                <tbody>
+                  <tr><td>ElastiCache</td><td>Managed Redis / Memcached caching and fast lookups.</td></tr>
+                  <tr><td>SQS</td><td>Queue work for background workers; decouple services.</td></tr>
+                  <tr><td>SNS</td><td>Publish / fan out notifications to subscribers.</td></tr>
+                  <tr><td>EventBridge</td><td>Route application and AWS events to targets.</td></tr>
+                  <tr><td>Cognito</td><td>Managed user sign-up / sign-in and identity federation.</td></tr>
+                  <tr><td>Secrets Manager</td><td>Store and rotate secrets such as database credentials.</td></tr>
+                  <tr><td>Systems Manager Parameter Store</td><td>Store configuration values and parameters.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="callout warning">
+              <strong>Keep secrets out of the frontend</strong>
+              Browser code is visible to users. Use IAM roles for AWS workloads,
+              and retrieve server credentials from Secrets Manager or Parameter
+              Store—never bundle AWS secret keys in React.
+            </p>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">D</span>
+              <div><h3>Security, reliability &amp; delivery</h3><p>Production needs safe access, repeatable deploys and visibility.</p></div>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Service / concept</th><th>Why developers should know it</th></tr></thead>
+                <tbody>
+                  <tr><td>IAM roles and policies</td><td>Grant workloads only the permissions they need; prefer roles over long-lived access keys.</td></tr>
+                  <tr><td>Security Groups</td><td>Control inbound / outbound traffic for resources such as EC2 and RDS.</td></tr>
+                  <tr><td>AWS WAF</td><td>Apply web request rules in front of supported services such as CloudFront or ALB.</td></tr>
+                  <tr><td>CloudTrail</td><td>Audit AWS account activity and API actions.</td></tr>
+                  <tr><td>CloudWatch</td><td>Centralize logs, metrics and operational alerts.</td></tr>
+                  <tr><td>AWS X-Ray</td><td>Trace requests across supported services to find latency and failures.</td></tr>
+                  <tr><td>CloudFormation / AWS CDK</td><td>Define infrastructure as code so environments can be reviewed and reproduced.</td></tr>
+                  <tr><td>CodePipeline / GitHub Actions</td><td>Automate build, test and deployment workflows.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <ul class="check-list">
+              <li>Use separate environments/accounts for development, staging and production where practical.</li>
+              <li>Choose an AWS Region intentionally; place resources near users and consider availability requirements.</li>
+              <li>Use multiple Availability Zones for services that need high availability.</li>
+              <li>Keep databases private; expose only required app entry points.</li>
+              <li>Set budgets and billing alerts early—cloud resources can continue to incur charges.</li>
+            </ul>
+          </section>
+
+          <section class="topic">
+            <div class="topic-title">
+              <span class="topic-number">E</span>
+              <div><h3>A good learning order</h3><p>Build a foundation before reaching for every managed service.</p></div>
+            </div>
+            <ol class="number-list">
+              <li>IAM basics, Regions / Availability Zones, VPC and Security Groups.</li>
+              <li>S3, CloudFront, Route 53 and ACM for a static frontend and custom domain.</li>
+              <li>EC2 or Lambda, then API Gateway or ALB for backend/API hosting.</li>
+              <li>RDS, SQS and ElastiCache for persistence, async work and caching.</li>
+              <li>CloudWatch, CloudTrail and infrastructure as code for operations.</li>
+            </ol>
+            <p class="callout">
+              <strong>Full-stack takeaway</strong>
+              You don't need to memorize every AWS service. Understand what
+              problem each solves, how it connects to your app, its access
+              model, and how to observe its cost and health.
+            </p>
           </section>
         </article>
 
